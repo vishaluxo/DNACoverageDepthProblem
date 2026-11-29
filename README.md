@@ -63,7 +63,7 @@ avg_best_result_generation(5, 3, 2)            # Average/Best ratio of the class
 Notes:
 
 - Set the globals `m`, `l` and `T` before calling the noisy estimate and Check 1. The other functions take `m` and `l` as arguments.
-- The second argument `S` of `compute_estimate`, `compute_estimate_noisy` and `compute_estimate_noisy_fast` is the number of trials. `S = 10000` is used for every simulated estimate, and `S = 30000` for the comparison with Check 2 and for the tests of the two functions.
+- The second argument `S` of `compute_estimate`, `compute_estimate_noisy` and `compute_estimate_noisy_fast` is the number of trials. Higher the number of `S`, more accurate the simulation value can be computed. Here, `S = 10000` is used for every simulated estimate, and `S = 30000` for the comparison with Check 2 and for the tests of the two functions.
 - The noisy estimate and Check 2 return clusters. Multiply by `m` for reads.
 - `src/family_data.csv` holds the simulated data points of the PCHIP function, so `F_pchip`, `F_ml` and `test_F` work without simulating them again. `collect(family)` simulates them into this file with its own number of trials (up to 20000, set by a time budget per setting). This takes long, and rows that are already in the file are skipped.
 - `avg_best_result_generation` writes one CSV file per class.
