@@ -1,6 +1,6 @@
 # Function creation, approach 2 (original concept): one PCHIP function per group of a code family
 # (simplex, MDS, Hamming), continued by a straight line beyond the largest code of the group.
-#   collect(family)                   simulates the data points (x, y) into family_data.csv
+#   collect(family)                   simulates the data points (x, y) into src/family_data.csv
 #   F_pchip(family, q, k, m, l, x)    noisy estimate (reads) of a code of the family
 #   test_F(family, ...)               leave-one-out test of one group
 import csv, os, time
@@ -123,7 +123,7 @@ def estimated_clusters(fam, G, mm, ll):
     if p >= 1: return 1.0
     return (log(N) + 0.58) / (-log(1 - p))
 
-def collect(fam, settings=SETTINGS, path="family_data.csv", seconds_per_cell=10, use_own=False, trials=20000,
+def collect(fam, settings=SETTINGS, path="src/family_data.csv", seconds_per_cell=10, use_own=False, trials=20000,
             max_clusters=2e5, max_work=2e9):
     """use_own=True: use your compute_estimate_noisy instead of the fast simulation (much slower).
     A cell is skipped (written with empty y) if one trial needs more than max_clusters clusters
@@ -193,7 +193,7 @@ def _pick_series(fam, x, q, series, path):
                          f"e.g. F_ml(\"{fam}\", {x}, m, l, series=\"{fit[0]}\").  Curves: {opts}")
     raise ValueError(f"no {fam} curve contains x = {x}; give series= to extrapolate one of: {opts}")
 
-def F_ml(fam, x, m_, l_, q=None, series=None, path="family_data.csv", n_tail=4, exclude=()):
+def F_ml(fam, x, m_, l_, q=None, series=None, path="src/family_data.csv", n_tail=4, exclude=()):
     """noisy estimate (reads) for a code of family `fam` with noiseless estimate x at setting (m_, l_).
     q / series are optional: without them simplex uses GF(2), hamming r = 2, and mds picks k from x."""
     x, m_, l_ = float(x), int(m_), int(l_)
@@ -214,7 +214,7 @@ def F_ml(fam, x, m_, l_, q=None, series=None, path="family_data.csv", n_tail=4, 
     return max(float(m_), float(np.exp(y) if logy else y))
 
 # ---------------------------------------------------------------- 4. tests of F
-def test_F(fam, q=None, series=None, x_train_max=None, path="family_data.csv"):
+def test_F(fam, q=None, series=None, x_train_max=None, path="src/family_data.csv"):
     """leave-one-out (inside the data) and, if x_train_max is given, extrapolation beyond it"""
     _DATA.pop(path, None)                              # re-read the CSV (new rows from collect)
     series = series or (f"q{q}" if q else "r2")
@@ -242,7 +242,7 @@ def _hamming_r(q, k):
         if n - r > k: break
     raise ValueError(f"no Hamming code over GF({q}) has dimension k = {k}")
 
-def F_pchip(fam, q, k, m_, l_, x=None, path="family_data.csv"):
+def F_pchip(fam, q, k, m_, l_, x=None, path="src/family_data.csv"):
     """noisy estimate (reads) from q, k, the setting (m_, l_) and the noiseless estimate x.
     x may be left out for simplex codes and for Hamming codes with r = 2 (formula value)."""
     q, k = int(q), int(k)
