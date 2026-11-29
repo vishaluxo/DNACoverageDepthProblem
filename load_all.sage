@@ -1,0 +1,12 @@
+# Loads every concept in order; run from the repository root
+load("src/settings.sage")
+load("src/visibility.sage")
+load("src/00_noiseless_formulas.sage")
+load("src/01_noiseless_estimate.sage")
+load("src/02_noisy_estimate.sage")
+load("src/03_check1_upper_bound.sage")
+load("src/04_check2_exact_expectation.sage")
+load("src/05_function_piecewise_lagrange.sage")
+load("src/06_function_pchip.sage")
+load("src/07_average_best_ratio.sage")
+load("src/code_examples.sage")
