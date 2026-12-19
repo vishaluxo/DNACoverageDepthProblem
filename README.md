@@ -2,11 +2,11 @@
 
 SageMath code for computing the noiseless and noisy coverage depth of linear codes.
 
-Thesis Title: Efficient computation of the coverage depth performance of DNA-based data storage with focus on efficiency aspect and algorithm
+Thesis title: Efficient computation of the coverage depth performance of DNA-based data storage with focus on efficiency aspect and algorithm
 
 Author: Vishaal Vipin Mohan, supervised by Mattia Cipro and Alberto Ravagnani.
 
-Link: Will be updated
+Thesis report link: Will be updated
 
 ## Files
 
